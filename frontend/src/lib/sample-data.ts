@@ -29,8 +29,8 @@ export const SAMPLE_CANDIDATES: Candidate[] = [
     ],
     experience_years: 8,
     skills: {
-      original: ['Lumion', 'SketchUp', 'AutoCAD', 'Adobe Photoshop', 'Adobe Illustrator', 'V-Ray', 'Twinmotion', 'Revit Architecture'],
-      normalized: ['Architectural Visualization', '3D Design', 'CAD Drafting', 'Graphic Design', 'Graphic Design', 'Architectural Visualization', 'Architectural Visualization', 'BIM'],
+      original: ['Lumion', 'SketchUp', 'AutoCAD', 'Adobe Photoshop', 'Adobe Illustrator', 'V-Ray', 'Twinmotion', 'Revit Architecture', 'Technical Drawing', 'Project Management'],
+      normalized: ['Architectural Visualization', '3D Design', 'CAD Drafting', 'Graphic Design', 'Graphic Design', 'Architectural Visualization', 'Architectural Visualization', 'BIM', 'Technical Drawing', 'Project Management'],
     },
     experiences: [
       { title: 'Interior Designer', company: 'PT Lumino', years: 1, relevant: true, description: 'Interior design projects with space planning and material coordination' },
@@ -61,8 +61,8 @@ export const SAMPLE_CANDIDATES: Candidate[] = [
     ],
     experience_years: 3,
     skills: {
-      original: ['AutoCAD', 'SketchUp', 'Enscape', 'Lumion', 'Adobe Photoshop'],
-      normalized: ['CAD Drafting', '3D Design', 'Architectural Visualization', 'Architectural Visualization', 'Graphic Design'],
+      original: ['AutoCAD', 'SketchUp', 'Enscape', 'Lumion', 'Adobe Photoshop', 'Technical Drawing', 'Project Management'],
+      normalized: ['CAD Drafting', '3D Design', 'Architectural Visualization', 'Architectural Visualization', 'Graphic Design', 'Technical Drawing', 'Project Management'],
     },
     experiences: [
       { title: 'Freelance Architect', company: 'Self-employed', years: 2, relevant: true, description: 'Designed residential houses and IKN bridge lighting. Client requirement gathering and site analysis.' },
@@ -96,8 +96,8 @@ export const SAMPLE_CANDIDATES: Candidate[] = [
     ],
     experience_years: 10,
     skills: {
-      original: ['AutoCAD', 'SketchUp', 'Enscape', 'Lumion', 'D5 Render'],
-      normalized: ['CAD Drafting', '3D Design', 'Architectural Visualization', 'Architectural Visualization', 'Architectural Visualization'],
+      original: ['AutoCAD', 'SketchUp', 'Enscape', 'Lumion', 'D5 Render', 'Technical Drawing'],
+      normalized: ['CAD Drafting', '3D Design', 'Architectural Visualization', 'Architectural Visualization', 'Architectural Visualization', 'Technical Drawing'],
     },
     experiences: [
       { title: 'Drafter & 3D Visualization', company: 'PT Serpong Indah', years: 2, relevant: true, description: '3D virtual tours, technical drawings, increased property sales by 25%' },
@@ -167,8 +167,8 @@ export const SAMPLE_CANDIDATES: Candidate[] = [
     ],
     experience_years: 3,
     skills: {
-      original: ['AutoCAD', 'SketchUp', 'Enscape 3D', 'V-Ray Render'],
-      normalized: ['CAD Drafting', '3D Design', 'Architectural Visualization', 'Architectural Visualization'],
+      original: ['AutoCAD', 'SketchUp', 'Enscape 3D', 'V-Ray Render', 'Technical Drawing'],
+      normalized: ['CAD Drafting', '3D Design', 'Architectural Visualization', 'Architectural Visualization', 'Technical Drawing'],
     },
     experiences: [
       { title: 'Drafter - Testing Technical', company: 'PT Struktur Indonesia', years: 3, relevant: true, description: 'Tender preparation, layout drawings, structural testing projects (LRT, MRT, dams, bridges)' },
