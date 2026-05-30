@@ -86,6 +86,8 @@ export async function getMatchForCandidate(candidateId: string, jobId?: string):
     .eq('job_id', job.id)
     .single()
 
+  // PGRST116 = no rows returned (expected when match doesn't exist yet)
+  if (error && error.code !== 'PGRST116') throw new Error(`Match fetch failed: ${error.message}`)
   if (error) return null
   return data as Match
 }

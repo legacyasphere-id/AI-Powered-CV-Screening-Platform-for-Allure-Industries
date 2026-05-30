@@ -71,7 +71,7 @@ export function CandidateDetailPage() {
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
             {/* Avatar */}
             <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 text-white text-2xl font-bold shadow-md">
-              {candidate.name[0]}
+              {candidate.name?.[0]?.toUpperCase() ?? '?'}
             </div>
 
             {/* Info */}

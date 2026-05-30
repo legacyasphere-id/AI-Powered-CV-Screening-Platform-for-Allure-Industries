@@ -56,13 +56,14 @@ function skillsMatch(candidateSkill: string, requiredSkill: string): boolean {
   const cOrig = candidateSkill.toLowerCase()
   const rOrig = requiredSkill.toLowerCase()
 
+  // Exact match on normalized or original — avoid substring to prevent false positives
+  // e.g. "CAD" should not match "ICAD" or "AutoCAD" for scoring purposes
   return (
     cNorm === rNorm ||
     cOrig === rOrig ||
-    cOrig.includes(rOrig) ||
-    rOrig.includes(cOrig) ||
-    cNorm.includes(rNorm) ||
-    rNorm.includes(cNorm)
+    // Allow only if one is a genuine word-contained version of the other
+    // (e.g. "Revit Architecture" contains "Revit")
+    (cOrig.split(' ').some(w => w === rOrig) || rOrig.split(' ').some(w => w === cOrig))
   )
 }
 
@@ -201,12 +202,13 @@ function generateStrengths(
   expYears: number,
   expScore: number,
   eduScore: number,
-  bonusMatched: string[]
+  bonusMatched: string[],
+  totalRequired: number
 ): string[] {
   const strengths: string[] = []
 
   if (matchedSkills.length >= 4) {
-    strengths.push(`Matches ${matchedSkills.length}/${matchedSkills.length + 0} required skills: ${matchedSkills.join(', ')}`)
+    strengths.push(`Matches ${matchedSkills.length}/${totalRequired} required skills: ${matchedSkills.join(', ')}`)
   } else if (matchedSkills.length > 0) {
     strengths.push(`Has required skills: ${matchedSkills.join(', ')}`)
   }
@@ -284,7 +286,8 @@ export function computeMatch(candidate: Candidate, job: Job): Match {
     candidate.experience_years,
     experienceScore,
     educationScore,
-    bonusResult.matched
+    bonusResult.matched,
+    job.requirements.skills.length
   )
 
   const gaps = generateGaps(
