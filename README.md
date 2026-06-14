@@ -41,11 +41,6 @@ A production-quality MVP that automatically processes CVs, extracts candidate in
 │  │  (PDF uploads)   │  │  Flash API      │                     │
 │  └──────────────────┘  └─────────────────┘                     │
 └─────────────────────────────────────────────────────────────────┘
-                                │
-                    ┌───────────▼──────────┐
-                    │  Vercel (Frontend)   │
-                    │  Supabase (Backend)  │
-                    └──────────────────────┘
 ```
 
 ---
@@ -155,26 +150,15 @@ npm install
 ### 2. Configure Supabase
 
 ```bash
-# Install Supabase CLI
-npm install -g supabase
-
-# Link your project (from repo root)
 supabase link --project-ref YOUR_PROJECT_REF
-
-# Run migrations
 supabase db push
-
-# Seed sample data
 psql YOUR_POSTGRES_URL < supabase/seed.sql
 ```
 
 ### 3. Deploy Edge Functions
 
 ```bash
-# Set Gemini API key as secret
 supabase secrets set GEMINI_API_KEY=your-key-here
-
-# Deploy functions
 supabase functions deploy process-cv
 supabase functions deploy match-candidates
 ```
@@ -199,37 +183,21 @@ npm run dev
 
 ### Demo Mode (no Supabase needed)
 
-Set `VITE_DEMO_MODE=true` in `frontend/.env` to run with all 5 sample candidates pre-loaded. No Supabase account required.
-
----
-
-## Deployment
-
-### Vercel (Frontend)
-
-```bash
-cd frontend
-vercel --prod
-# Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in Vercel dashboard
-```
-
-### Supabase (Backend)
-
-The backend is fully managed by Supabase Cloud. No additional server deployment needed beyond `supabase functions deploy`.
+Set `VITE_DEMO_MODE=true` in `frontend/.env` to run with all 5 sample candidates pre-loaded.
 
 ---
 
 ## Sample Candidates
 
-Pre-loaded with 5 real CV samples evaluated for the **Junior Architect** role at Allure Industries:
+Pre-loaded for the **Junior Architect** role at Allure Industries:
 
-| Rank | Name | Experience | Key Skills |
-|------|------|-----------|-----------|
-| 1 | Bayu | 8 yrs | AutoCAD, SketchUp, Revit, Lumion, V-Ray |
-| 2 | Permana Abadi | 3 yrs | AutoCAD, SketchUp, Enscape, Lumion |
-| 3 | Mohamad | 10 yrs | AutoCAD, SketchUp, Enscape, Lumion, D5 Render |
-| 4 | Indri | 3 yrs | AutoCAD, SketchUp, Technical Drawing, Project Mgmt |
-| 5 | Dani | 3 yrs | AutoCAD, SketchUp, Enscape 3D, V-Ray |
+| Rank | Name | Score | Experience | Key Skills |
+|------|------|-------|-----------|-----------|
+| 1 | Bayu | ~94 | 8 yrs | AutoCAD, SketchUp, Revit, Lumion, V-Ray, Technical Drawing, Project Mgmt |
+| 2 | Permana Abadi | ~82 | 3 yrs | AutoCAD, SketchUp, Enscape, Lumion, Technical Drawing, Project Mgmt |
+| 3 | Indri | ~76 | 3 yrs | AutoCAD, SketchUp, Technical Drawing, Project Mgmt |
+| 4 | Mohamad | ~74 | 10 yrs | AutoCAD, SketchUp, Enscape, Lumion, D5 Render, Technical Drawing |
+| 5 | Dani | ~70 | 3 yrs | AutoCAD, SketchUp, Enscape 3D, V-Ray, Technical Drawing |
 
 ---
 
@@ -237,49 +205,24 @@ Pre-loaded with 5 real CV samples evaluated for the **Junior Architect** role at
 
 - **CV Upload** — PDF upload or paste plain text
 - **AI Extraction** — Gemini 1.5 Flash extracts structured candidate data
-- **Deterministic Scoring** — Transparent formula, no LLM bias in ranking decisions
+- **Deterministic Scoring** — Transparent formula, no LLM bias in ranking
 - **Explainability** — Per-candidate: strengths, gaps, matched/missing skills, score breakdown
-- **Dashboard** — Ranked table with search, filter, and score visualization
+- **Dashboard** — Ranked table with search, filter, score visualization
 - **Radar Chart** — Visual comparison of top 3 candidates across all score dimensions
 - **Export** — Download results as JSON or CSV
 - **Demo Mode** — Fully functional without any Supabase configuration
-- **Responsive** — Works on desktop, tablet, and mobile
+- **Responsive** — Desktop, tablet, and mobile
 
 ---
 
-## Project Structure
+## Changelog
 
-```
-/
-├── supabase/
-│   ├── config.toml
-│   ├── migrations/001_initial_schema.sql
-│   ├── functions/
-│   │   ├── process-cv/index.ts        ← CV extraction via Gemini
-│   │   └── match-candidates/index.ts  ← Deterministic scoring
-│   └── seed.sql                       ← 5 sample candidates + job
-│
-└── frontend/
-    ├── src/
-    │   ├── lib/
-    │   │   ├── types.ts       ← Shared TypeScript types & helpers
-    │   │   ├── scoring.ts     ← Deterministic scoring engine
-    │   │   ├── sample-data.ts ← Demo candidates and job definition
-    │   │   ├── supabase.ts    ← Data access layer (Supabase or demo)
-    │   │   └── export.ts      ← CSV / JSON export
-    │   ├── components/
-    │   │   ├── ui/            ← shadcn-style primitives
-    │   │   ├── Header.tsx
-    │   │   ├── CandidateTable.tsx
-    │   │   ├── MatchExplanation.tsx
-    │   │   ├── CVUpload.tsx
-    │   │   └── ScoreRing.tsx
-    │   └── pages/
-    │       ├── DashboardPage.tsx
-    │       ├── CandidateDetailPage.tsx
-    │       └── CVUploadPage.tsx
-    └── package.json
-```
+| Date | What changed |
+|------|--------------|
+| May 30, 2026 | **Sample data fix**: added implied skills (Technical Drawing, Project Management) to 4 candidates whose CVs demonstrated them but arrays omitted them. Corrected ranking order. |
+| May 30, 2026 | **Playwright E2E tests**: 4 suites, 28 test cases (dashboard ranking, candidate detail, CV upload pipeline, scoring validation) |
+| May 30, 2026 | **Bug fixes**: `generateStrengths` denominator fix, word-boundary skill matching (prevents false positives), `PGRST116` error disambiguation, null-safe avatar initial |
+| May 30, 2026 | **Full MVP shipped**: React frontend + Supabase Edge Functions + Gemini 1.5 Flash + deterministic scoring + demo mode |
 
 ---
 
