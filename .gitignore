@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+
+# Environment files (never commit secrets)
+.env
+.env.*
+!.env.example
+*.local
+
+# Test and tooling artifacts
+playwright-report/
+test-results/
+*.log
+.DS_Store
